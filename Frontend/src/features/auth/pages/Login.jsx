@@ -80,9 +80,7 @@ const Login = () => {
               <input name="remember" type="checkbox" />
               <span>Remember me</span>
             </label>
-            <button className="login-text-button" onClick={() => setNotice('Password reset is not available yet.')} type="button">
-              Forgot Password
-            </button>
+            <Link className="login-text-button" to="/forgot-password">Forgot Password</Link>
           </div>
 
           <button className="login-submit" type="submit">Log In</button>

@@ -225,6 +225,8 @@ $auth-colors: (
 }
 
 .login-text-button {
+  display: inline-flex;
+  align-items: center;
   padding: 0;
   border: 0;
   background: none;
@@ -232,6 +234,7 @@ $auth-colors: (
   cursor: pointer;
   font: inherit;
   font-size: inherit;
+  text-decoration: none;
 
   &:hover {
     text-decoration: none;
@@ -271,6 +274,70 @@ $auth-colors: (
   }
 }
 
+.forgot-password-card {
+  width: min(100%, 410px);
+  padding: 30px 28px 26px;
+}
+
+.forgot-password-header {
+  margin-bottom: 20px;
+
+  h1 {
+    margin-bottom: 7px;
+    font-size: 22px;
+  }
+}
+
+.forgot-password-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f0e9ff;
+  color: auth-color(purple);
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+  }
+}
+
+.forgot-password-form {
+  gap: 14px;
+
+  .login-field input {
+    height: 42px;
+  }
+
+  .login-submit {
+    min-height: 42px;
+  }
+}
+
+.forgot-password-footer {
+  margin: 20px 0 0;
+  color: auth-color(muted);
+  font-size: 11px;
+  text-align: center;
+
+  a {
+    color: auth-color(purple-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
 @media (max-width: 420px) {
   .login-page {
     padding: 18px;
@@ -279,5 +346,9 @@ $auth-colors: (
   .login-card {
     padding: 30px 24px 27px;
     border-radius: 17px;
+  }
+
+  .forgot-password-card {
+    padding: 26px 24px 24px;
   }
 }

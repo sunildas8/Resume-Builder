@@ -83,11 +83,8 @@ const Register = () => {
           <div className="login-options">
             <label className="login-remember">
               <input name="remember" type="checkbox" />
-              <span>Remember me</span>
+              <span>I agree to the <span style={{ color: '#2F5AF0', textDecoration: 'underline' }}>Terms &amp; Privacy Policy</span></span>
             </label>
-            <button className="login-text-button" onClick={() => setNotice('Password reset is not available yet.')} type="button">
-              Forgot Password
-            </button>
           </div>
 
           <button className="login-submit" type="submit">Log In</button>
