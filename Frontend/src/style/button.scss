@@ -1,0 +1,20 @@
+@mixin auth-button($background, $foreground, $hover-background: $background) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: $background;
+  color: $foreground;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 140ms ease, transform 140ms ease;
+
+  &:hover {
+    background: $hover-background;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
