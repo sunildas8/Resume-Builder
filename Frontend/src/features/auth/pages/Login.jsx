@@ -1,14 +1,25 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { useNavigate, Link } from 'react-router'
 import './auth.form.scss'
+import { useAuth } from '../hooks/useAuth'
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false)
   const [notice, setNotice] = useState('')
+  const { loading, handleLogin } = useAuth()
+  const navigate = useNavigate()
+  
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    setNotice('Sign-in is not connected yet.')
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    await handleLogin({ email, password })
+    navigate('/')
+  }
+
+  if (loading) {
+    return (<main><h1>Loading......</h1></main>)
   }
 
   return (
@@ -47,13 +58,16 @@ const Login = () => {
         <form className="login-form" onSubmit={handleSubmit}>
           <label className="login-field">
             <span>Email</span>
-            <input autoComplete="email" name="email" placeholder="Enter your Email" required type="email" />
+            <input
+              onChange={(e)=> {setEmail(e.target.value)}}
+              autoComplete="email" name="email" placeholder="Enter your Email" required type="email" />
           </label>
 
           <label className="login-field">
             <span>Password</span>
             <span className="login-password">
               <input
+                onChange={(e)=> {setPassword(e.target.value)}}
                 autoComplete="current-password"
                 name="password"
                 placeholder="Enter your password"

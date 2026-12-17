@@ -1,14 +1,27 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import './auth.form.scss'
+import { useAuth } from '../hooks/useAuth'
+import { useNavigate } from 'react-router'
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false)
   const [notice, setNotice] = useState('')
+  const navigate = useNavigate()
+  const [username, setUsername] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    setNotice('Sign-in is not connected yet.')
+  const { loading, handleRegister } = useAuth()
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    await handleRegister({ username, email, password })
+    navigate('/')
+  }
+
+  if (loading) {
+    return (<main><h1>Loading......</h1></main>)
   }
 
   return (
@@ -46,19 +59,24 @@ const Register = () => {
 
         <form className="login-form" onSubmit={handleSubmit}>
           <label className="login-field">
-            <span>Full name</span>
-            <input autoComplete="name" name="name" placeholder="Enter your Full Name" required type="text" />
+            <span>Username</span>
+            <input
+              onChange={(e)=> {setUsername(e.target.value)}}
+              autoComplete="username" name="username" placeholder="Enter your Username" required type="text" />
           </label>
                   
           <label className="login-field">
             <span>Email</span>
-            <input autoComplete="email" name="email" placeholder="Enter your Email" required type="email" />
+            <input
+              onChange={(e)=> {setEmail(e.target.value)}}
+              autoComplete="email" name="email" placeholder="Enter your Email" required type="email" />
           </label>
 
           <label className="login-field">
             <span>Password</span>
             <span className="login-password">
               <input
+                onChange={(e)=> {setPassword(e.target.value)}}
                 autoComplete="current-password"
                 name="password"
                 placeholder="Create a password"
