@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { AuthContext } from "../auth.context";
 import { register, login, logout, getMe } from "../services/auth.api";
 
@@ -41,6 +41,36 @@ export const useAuth = () => {
             setLoading(false)
         }
     }
+
+    useEffect(() => {
+        let isMounted = true
+
+        const getAndSetUser = async () => {
+            try {
+                const data = await getMe()
+                if (isMounted) {
+                    setUser(data.user)
+                }
+            } catch (error) {
+                if (isMounted) {
+                    if (error.response?.status !== 401) {
+                        console.error('Failed to restore authentication session', error)
+                    }
+                    setUser(null)
+                }
+            } finally {
+                if (isMounted) {
+                    setLoading(false)
+                }
+            }
+        }
+
+        getAndSetUser()
+
+        return () => {
+            isMounted = false
+        }
+    }, [])
 
     return { user, loading, handleLogin, handleRegister, handleLogout };
 }
