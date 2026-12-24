@@ -27,6 +27,7 @@ const interviewReportSchema = z.object({
         focus: z.string().describe("The main focus or topic for that day."),
         tasks: z.array(z.string().min(1)).min(1).describe("At least one non-empty task or activity that the candidate should complete on that day to prepare for the interview."),
     })).describe("A detailed preparation plan for the candidate, including the days, focus areas, and tasks for each day."),
+    title: z.string().describe("The title of the interview report, which can be used to identify or categorize the report."),   
 });
 
 const interviewReportJsonSchema = z.toJSONSchema(interviewReportSchema);

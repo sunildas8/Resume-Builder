@@ -13,4 +13,20 @@ const interviewRouter = express.Router();
 
 interviewRouter.post("/", authMiddleware.authUser, upload.single("resume"), interviewController.generateInterviewReportController);
 
+/**
+ * @route GET /api/interview/report/:interviewId
+ * @desc Get the interview report by interview ID
+ * @access Private
+ */
+
+interviewRouter.get("/report/:interviewId", authMiddleware.authUser, interviewController.getInterviewReportByIdController);
+
+/**
+ * @route GET /api/interview/
+ * @desc Get all interview reports for the authenticated user
+ * @access Private
+ */
+
+interviewRouter.get("/", authMiddleware.authUser, interviewController.getAllInterviewReportsController);
+
 module.exports = interviewRouter;
