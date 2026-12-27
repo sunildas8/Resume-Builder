@@ -1,6 +1,30 @@
+import { useState, useRef } from 'react'
 import '../style/home.scss'
+import { useInterview } from '../hooks/useInterview.js'
+import { useNavigate } from 'react-router'
 
 const Home = () => {
+  const { loading, generateReport } = useInterview()
+  const [jobDescription, setJobDescription] = useState('')
+  const [selfDescription, setSelfDescription] = useState('')
+  const resumeInputRef = useRef()
+
+  const navigate = useNavigate()
+
+  const handleGenerateReport = async () => {
+    const resumeFile = resumeInputRef.current.files[0]
+    const data = await generateReport({ resumeFile, selfDescription, jobDescription })  
+    navigate(`/interview/${data._id}`)
+  }
+
+  if (loading) {
+    return (
+      <main className="interview-home">
+        <h1>Generating your interview report...</h1>
+      </main>
+    )
+  }
+
   return (
     <main className="interview-home">
       <header className="topbar">
@@ -50,7 +74,7 @@ const Home = () => {
                 <div><h3>Job Description</h3><p>What are they looking for?</p></div>
                 <span className="card-icon" aria-hidden="true">↗</span>
               </div>
-              <textarea name="jobDescription" id="jobDescription" rows="7" placeholder="Paste the job description here. Include the responsibilities and qualifications so your practice can focus on what matters." />
+              <textarea onChange={(e)=>{setJobDescription(e.target.value)}} name="jobDescription" id="jobDescription" rows="7" placeholder="Paste the job description here. Include the responsibilities and qualifications so your practice can focus on what matters." />
               <div className="field-hint"><span aria-hidden="true">✦</span> The more detail you share, the more tailored your prep will feel.</div>
             </div>
 
@@ -69,7 +93,7 @@ const Home = () => {
                   </span>
                   <span className="upload-copy"><strong>Drop your resume here</strong><span>or click to browse files</span></span>
                   <span className="file-type">PDF</span>
-                  <input type="file" name="resume" id="resume" accept=".pdf,application/pdf" />
+                  <input ref={resumeInputRef} type="file" name="resume" id="resume" accept=".pdf,application/pdf" />
                 </label>
                 <div className="field-hint upload-hint">PDF files only <span>·</span> Helps us connect your experience to the role</div>
               </div>
@@ -80,11 +104,11 @@ const Home = () => {
                   <div><h3>Self Description</h3><p>What should we know about you?</p></div>
                 </div>
                 {/* <label className="field-label" htmlFor="selfDescription">A LITTLE ABOUT YOU <span>OPTIONAL</span></label> */}
-                <textarea name="selfDescription" id="selfDescription" rows="5" placeholder="Share your goals, strengths, or anything you’d like to feel more confident talking about." />
+                <textarea onChange={(e)=>{setSelfDescription(e.target.value)}} name="selfDescription" id="selfDescription" rows="5" placeholder="Share your goals, strengths, or anything you’d like to feel more confident talking about." />
               </div>
               <div className="form-footer">
                 <span><span className="lock-icon" aria-hidden="true">⌑</span> Your information stays private</span>
-                <button type="button" className="generate-btn">Generate Interview Report <span aria-hidden="true">↗</span></button>
+                <button type="button" className="generate-btn" onClick={handleGenerateReport}>Generate Interview Report <span aria-hidden="true">↗</span></button>
               </div>
             </div>
           </form>

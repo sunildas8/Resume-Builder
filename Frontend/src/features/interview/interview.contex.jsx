@@ -1,4 +1,4 @@
-const { createContext } = require("react")
+import { createContext, useState } from 'react'
 
 export const InterviewContext = createContext()
 

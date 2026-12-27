@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { useLocation } from 'react-router'
-import demoInterviewReport from '../data/demoInterviewReport'
 import '../style/interview.scss'
+import { useInterview } from '../hooks/useInterview.js'
 
 const sections = [
   { id: 'technical', label: 'Technical questions', key: 'technicalQuestions' },
@@ -9,15 +8,10 @@ const sections = [
   { id: 'roadmap', label: 'Road Map', key: 'preparationPlan' },
 ]
 
-const Interview = ({ report: reportProp }) => {
-  const location = useLocation()
-  const routeReport = location.state?.interviewReport
-    ?? location.state?.report
-    ?? (location.state?.technicalQuestions || location.state?.skillGaps ? location.state : null)
-  const isDemo = !reportProp && !routeReport
-  const report = reportProp ?? routeReport ?? demoInterviewReport
+const Interview = () => {
   const [activeSection, setActiveSection] = useState('technical')
   const [activeQuestion, setActiveQuestion] = useState(0)
+  const { report } = useInterview()
 
   const activeConfig = sections.find((section) => section.id === activeSection)
   const items = Array.isArray(report?.[activeConfig.key]) ? report[activeConfig.key] : []
@@ -37,8 +31,8 @@ const Interview = ({ report: reportProp }) => {
           <span>briefly<span>.</span></span>
         </a>
         <div className="report-header-copy">
-          <span>{isDemo ? 'DEMO INTERVIEW PREP' : 'YOUR INTERVIEW PREP'}</span>
-          <strong>{isDemo ? 'Sample interview report' : 'Personalized interview report'}</strong>
+          <span>{report ? 'DEMO INTERVIEW PREP' : 'YOUR INTERVIEW PREP'}</span>
+          <strong>{report ? 'Sample interview report' : 'Personalized interview report'}</strong>
         </div>
       </header>
 
