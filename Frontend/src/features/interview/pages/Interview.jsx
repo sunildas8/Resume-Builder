@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
+import { useParams } from 'react-router'
 
 const sections = [
   { id: 'technical', label: 'Technical questions', key: 'technicalQuestions' },
@@ -11,7 +12,8 @@ const sections = [
 const Interview = () => {
   const [activeSection, setActiveSection] = useState('technical')
   const [activeQuestion, setActiveQuestion] = useState(0)
-  const { report } = useInterview()
+  const { report, getReportById, loading } = useInterview()
+  const { interviewId } = useParams()
 
   const activeConfig = sections.find((section) => section.id === activeSection)
   const items = Array.isArray(report?.[activeConfig.key]) ? report[activeConfig.key] : []
@@ -23,6 +25,20 @@ const Interview = () => {
     setActiveQuestion(0)
   }
 
+  useEffect(() => {
+    if(interviewId) {
+      getReportById(interviewId)
+    }
+  }, [interviewId])
+  
+  if (loading || !report) {
+    return (
+      <main className="interview-report">
+        <h1>Loading interview plan...</h1>
+      </main>
+    )
+  }
+ 
   return (
     <main className="interview-report">
       <header className="report-header">
