@@ -12,10 +12,16 @@ const ForgotPassword = () => {
 
   return (
     <main className="login-page">
-      <svg className="login-page__waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-70 170C230 170 470 60 850 60s510 90 690 210" />
-        <path d="M-70 760C180 520 360 520 620 600s510 290 890 310" />
-      </svg>
+      <a className="auth-brand" href="/" aria-label="Briefly home">
+        <span className="auth-brand__mark" aria-hidden="true"><span /></span>
+        <span>briefly<span>.</span></span>
+      </a>
+      <section className="auth-story" aria-label="About Briefly">
+        <div className="auth-story__eyebrow"><i /> MAKE YOUR NEXT MOVE</div>
+        <h2>Walk in ready.<br /><em>Leave an impression.</em></h2>
+        <p>Thoughtful interview prep, shaped around your experience and the role you want.</p>
+        <div className="auth-story__note"><span>✳</span><p>Good prep helps you<br />sound more like yourself.</p></div>
+      </section>
 
       <section className="login-card forgot-password-card" aria-labelledby="forgot-password-title">
         <header className="login-card__header forgot-password-header">
@@ -26,6 +32,7 @@ const ForgotPassword = () => {
               <path d="M5 7v5h5" />
             </svg>
           </span>
+          <div className="auth-card-kicker">ACCOUNT RECOVERY</div>
           <h1 id="forgot-password-title">Forgot Password</h1>
           <p>Enter your email and we&apos;ll send you a reset link.</p>
         </header>

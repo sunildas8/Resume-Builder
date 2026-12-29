@@ -27,15 +27,22 @@ const Register = () => {
 
   return (
     <main className="login-page">
-      <svg className="login-page__waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-70 170C230 170 470 60 850 60s510 90 690 210" />
-        <path d="M-70 760C180 520 360 520 620 600s510 290 890 310" />
-      </svg>
+      <a className="auth-brand" href="/" aria-label="Briefly home">
+        <span className="auth-brand__mark" aria-hidden="true"><span /></span>
+        <span>briefly<span>.</span></span>
+      </a>
+      <section className="auth-story" aria-label="About Briefly">
+        <div className="auth-story__eyebrow"><i /> MAKE YOUR NEXT MOVE</div>
+        <h2>Walk in ready.<br /><em>Leave an impression.</em></h2>
+        <p>Thoughtful interview prep, shaped around your experience and the role you want.</p>
+        <div className="auth-story__note"><span>✳</span><p>Good prep helps you<br />sound more like yourself.</p></div>
+      </section>
 
       <section className="login-card" aria-labelledby="login-title">
         <header className="login-card__header">
-          <h1 id="login-title">Login</h1>
-          <p>Please enter your details to login.</p>
+          <div className="auth-card-kicker">GET STARTED</div>
+          <h1 id="login-title">Create your account</h1>
+          <p>Make space for your next great opportunity.</p>
         </header>
 
         <div className="login-social">
@@ -102,11 +109,11 @@ const Register = () => {
           <div className="login-options">
             <label className="login-remember">
               <input name="remember" type="checkbox" />
-              <span>I agree to the <span style={{ color: '#2F5AF0', textDecoration: 'underline' }}>Terms &amp; Privacy Policy</span></span>
+              <span>I agree to the <span className="auth-inline-link">Terms &amp; Privacy Policy</span></span>
             </label>
           </div>
 
-          <button className="login-submit" type="submit">Log In</button>
+          <button className="login-submit" type="submit">Create account</button>
           {notice && <p className="login-notice" role="status">{notice}</p>}
         </form>
 
