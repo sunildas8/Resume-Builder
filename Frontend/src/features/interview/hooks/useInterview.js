@@ -1,5 +1,5 @@
 import { getInterviewReportById, getAllInterviewReports, generateInterviewReport } from "../services/interview.api.js"
-import { useContext } from "react"
+import { useCallback, useContext } from "react"
 import { InterviewContext } from "../interview.contex.jsx"
 
 export const useInterview = () => {
@@ -41,20 +41,17 @@ export const useInterview = () => {
         return response.interviewReport
     }
 
-    const getReports = async () => {
-        setLoading(true)
+    const getReports = useCallback(async () => {
         let response = null
         try {
             response = await getAllInterviewReports()
-            setReports(response.interviewReports)
+            setReports(Array.isArray(response.interviewReports) ? response.interviewReports : [])
         } catch (error) {
             return { error: error.response?.data?.message || "An error occurred while fetching the interview reports." }
-        } finally {
-            setLoading(false)
         }
         
         return response.interviewReports
-    }
+    }, [setReports])
 
     return { loading, report, reports, generateReport, getReportById, getReports }
 }

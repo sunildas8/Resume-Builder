@@ -1,11 +1,12 @@
 import { useAuth } from '../hooks/useAuth'
 import { Navigate } from 'react-router'
+import LoadingScreen from '../../../components/LoadingScreen.jsx'
 
 const Protected = ({ children }) => {
     const { loading, user } = useAuth()
 
     if (loading) {
-        return (<main><h1>Loading......</h1></main>)
+        return <LoadingScreen message="Checking your workspace" />
     }
 
     if (!user) {

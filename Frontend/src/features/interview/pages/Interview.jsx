@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
 import { useParams } from 'react-router'
+import LoadingScreen from '../../../components/LoadingScreen.jsx'
 
 const sections = [
   { id: 'technical', label: 'Technical questions', key: 'technicalQuestions' },
@@ -32,11 +33,7 @@ const Interview = () => {
   }, [interviewId])
   
   if (loading || !report) {
-    return (
-      <main className="interview-report">
-        <h1>Loading interview plan...</h1>
-      </main>
-    )
+    return <LoadingScreen message="Opening your interview plan" />
   }
  
   return (
@@ -125,7 +122,7 @@ const Interview = () => {
             <div className="match-score-ring" style={{ '--score-end': `${113.1 * (1 - (Number.isFinite(report?.matchScore) ? report.matchScore : 0) / 100)}` }} role="img" aria-label={`Match score ${Number.isFinite(report?.matchScore) ? `${report.matchScore}%` : 'not available'}`}>
               <svg viewBox="0 0 44 44" aria-hidden="true">
                 <circle className="match-ring-track" cx="22" cy="22" r="18" />
-                <circle className="match-ring-progress" cx="22" cy="22" r="18" />
+                <circle className="match-ring-progress" cx="22" cy="22" r="18" />xz
               </svg>
               <strong>{Number.isFinite(report?.matchScore) ? report.matchScore : '—'}<small>{Number.isFinite(report?.matchScore) ? '%' : ''}</small></strong>
             </div>

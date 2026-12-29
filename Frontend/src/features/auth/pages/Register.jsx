@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import './auth.form.scss'
 import { useAuth } from '../hooks/useAuth'
 import { useNavigate } from 'react-router'
+import LoadingScreen from '../../../components/LoadingScreen.jsx'
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false)
@@ -21,7 +22,7 @@ const Register = () => {
   }
 
   if (loading) {
-    return (<main><h1>Loading......</h1></main>)
+    return <LoadingScreen message="Setting up your workspace" />
   }
 
   return (

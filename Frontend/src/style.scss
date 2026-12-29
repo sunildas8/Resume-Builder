@@ -12,3 +12,156 @@ html, body, #root{
     background-color: #1c1c1c;
     color: #fff;
 }
+
+.loading-screen {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(214, 229, 139, 0.13), transparent 34%),
+    #f4f3ed;
+  color: #202a25;
+  font-family: Inter, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+.loading-screen::before,
+.loading-screen::after {
+  position: absolute;
+  width: min(68vw, 580px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(35, 77, 59, 0.08);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.loading-screen::after {
+  width: min(48vw, 410px);
+  border-color: rgba(210, 129, 87, 0.11);
+}
+
+.loading-screen__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 280px);
+  flex-direction: column;
+  align-items: center;
+  animation: loading-arrive 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.loading-screen__mark {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 18px 18px 18px 6px;
+  background: #234d3b;
+  box-shadow: 0 12px 28px rgba(35, 77, 59, 0.18);
+  animation: loading-float 2.4s ease-in-out infinite;
+}
+
+.loading-screen__mark::before,
+.loading-screen__mark::after {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(35, 77, 59, 0.22);
+  border-radius: 22px 22px 22px 10px;
+  content: "";
+  animation: loading-orbit 3.2s ease-in-out infinite;
+}
+
+.loading-screen__mark::after {
+  inset: -15px;
+  border-color: rgba(210, 129, 87, 0.22);
+  animation-delay: -1.6s;
+}
+
+.loading-screen__mark > span {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #d6e58b;
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(214, 229, 139, 0.45);
+}
+
+.loading-screen__brand {
+  margin-top: 30px;
+  font-size: 23px;
+  font-weight: 760;
+  letter-spacing: -1.5px;
+}
+
+.loading-screen__brand > span {
+  color: #e88458;
+}
+
+.loading-screen__message {
+  margin: 9px 0 0;
+  color: #727a73;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.loading-screen__progress {
+  width: 146px;
+  height: 2px;
+  overflow: hidden;
+  margin-top: 25px;
+  border-radius: 99px;
+  background: #e2e5dc;
+}
+
+.loading-screen__progress > span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #234d3b, #91aa70, #d28157);
+  animation: loading-progress 1.35s cubic-bezier(0.55, 0.05, 0.45, 0.95) infinite;
+}
+
+.loading-screen__hint {
+  margin-top: 12px;
+  color: #969b91;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+@keyframes loading-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loading-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes loading-orbit {
+  0%, 100% { transform: rotate(-8deg) scale(0.98); opacity: 0.65; }
+  50% { transform: rotate(8deg) scale(1.04); opacity: 1; }
+}
+
+@keyframes loading-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen__content,
+  .loading-screen__mark,
+  .loading-screen__mark::before,
+  .loading-screen__mark::after,
+  .loading-screen__progress > span {
+    animation: none;
+  }
+  .loading-screen__progress > span {
+    width: 100%;
+  }
+}

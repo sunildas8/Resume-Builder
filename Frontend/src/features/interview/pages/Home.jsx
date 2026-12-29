@@ -1,15 +1,20 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import '../style/home.scss'
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
+import LoadingScreen from '../../../components/LoadingScreen.jsx'
 
 const Home = () => {
-  const { loading, generateReport } = useInterview()
+  const { loading, generateReport, reports, getReports } = useInterview()
   const [jobDescription, setJobDescription] = useState('')
   const [selfDescription, setSelfDescription] = useState('')
   const resumeInputRef = useRef()
 
   const navigate = useNavigate()
+
+  useEffect(() => {
+    getReports()
+  }, [getReports])
 
   const handleGenerateReport = async () => {
     const resumeFile = resumeInputRef.current.files[0]
@@ -18,11 +23,7 @@ const Home = () => {
   }
 
   if (loading) {
-    return (
-      <main className="interview-home">
-        <h1>Generating your interview report...</h1>
-      </main>
-    )
+    return <LoadingScreen message="Preparing your interview report" />
   }
 
   return (
@@ -114,6 +115,22 @@ const Home = () => {
           </form>
         </div>
       </section>
+
+      {reports.length > 0 && (
+        <section className="recent-section" aria-labelledby="recent-title">
+          <h2 id="recent-title">Recent reports</h2>
+          <div className="recent-list">
+            {reports.map((report) => (
+              <a key={report._id} href={`/interview/${report._id}`} className="recent-card">
+                <div className="recent-card-top"><span>INTERVIEW REPORT</span><span>{new Date(report.createdAt).toLocaleDateString()}</span></div>
+                <h3>{report.title || report.jobTitle || 'Untitled role'}</h3>
+                <p>{report.company || 'No company listed'}</p>
+                <p className={`match-score ${report.matchScore ? 'high' : 'low'}`}>{report.matchScore ? `Match: ${report.matchScore}%` : 'Match score not available'}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <footer className="home-footer"><span>BRIEFLY <b>© 2026</b></span><span>MAKE YOUR NEXT MOVE A GOOD ONE <b>✳</b></span></footer>
     </main>
