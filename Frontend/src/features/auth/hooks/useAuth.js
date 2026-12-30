@@ -11,8 +11,7 @@ export const useAuth = () => {
         try {
             const data = await login({ email, password })
             setUser(data.user)
-        }catch (error) {
-            console.error(error)
+            return data
         }finally {
             setLoading(false)
         }
@@ -23,8 +22,7 @@ export const useAuth = () => {
         try {
             const data = await register({ username, email, password })
             setUser(data.user)
-        }catch (error) {
-            console.log(error)
+            return data
         }finally {
             setLoading(false)
         }
@@ -33,10 +31,8 @@ export const useAuth = () => {
     const handleLogout = async () => {
         setLoading(true)
         try {
-            const data = await logout()
+            await logout()
             setUser(null)
-        }catch (error) {
-            console.log(error)
         } finally {
             setLoading(false)
         }

@@ -15,8 +15,18 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    await handleLogin({ email, password })
-    navigate('/')
+    setNotice('')
+    try {
+      await handleLogin({ email, password })
+      navigate('/')
+    } catch (error) {
+      setNotice(
+        error.response?.data?.message ||
+        (error.response
+          ? 'Unable to sign in. Please check your details and try again.'
+          : 'Could not connect to the server. Please try again.')
+      )
+    }
   }
 
   if (loading) {
@@ -106,7 +116,7 @@ const Login = () => {
           </div>
 
           <button className="login-submit" type="submit">Log In</button>
-          {notice && <p className="login-notice" role="status">{notice}</p>}
+          {notice && <p className="login-notice" role="alert">{notice}</p>}
         </form>
 
         <p className="login-signup">

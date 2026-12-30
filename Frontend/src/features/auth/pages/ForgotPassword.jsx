@@ -7,7 +7,7 @@ const ForgotPassword = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    setNotice('Password reset is not connected yet.')
+    setNotice('Password reset is unavailable because email recovery is not configured yet.')
   }
 
   return (
@@ -44,7 +44,7 @@ const ForgotPassword = () => {
           </label>
 
           <button className="login-submit" type="submit">Send Reset Link</button>
-          {notice && <p className="login-notice" role="status">{notice}</p>}
+          {notice && <p className="login-notice" role="alert">{notice}</p>}
         </form>
 
         <p className="forgot-password-footer">

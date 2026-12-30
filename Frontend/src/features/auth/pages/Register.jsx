@@ -17,8 +17,18 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    await handleRegister({ username, email, password })
-    navigate('/')
+    setNotice('')
+    try {
+      await handleRegister({ username, email, password })
+      navigate('/')
+    } catch (error) {
+      setNotice(
+        error.response?.data?.message ||
+        (error.response
+          ? 'Unable to create your account. Please check your details and try again.'
+          : 'Could not connect to the server. Please try again.')
+      )
+    }
   }
 
   if (loading) {
@@ -114,7 +124,7 @@ const Register = () => {
           </div>
 
           <button className="login-submit" type="submit">Create account</button>
-          {notice && <p className="login-notice" role="status">{notice}</p>}
+          {notice && <p className="login-notice" role="alert">{notice}</p>}
         </form>
 
         <p className="login-signup">
